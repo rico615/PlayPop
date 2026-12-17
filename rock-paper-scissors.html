@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayPop - Rock Paper Scissors</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .rps-page {
+            min-height: 85vh;
+            padding: 40px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e7dcff, #fff0d7);
+        }
+
+        .rps-container {
+            background: white;
+            width: 100%;
+            max-width: 500px;
+            padding: 35px 25px;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 12px 35px #30205d18;
+        }
+
+        .rps-container h1 {
+            color: #6c4be8;
+            font-size: 34px;
+        }
+
+        .rps-container p {
+            color: #77718d;
+            margin: 12px 0;
+        }
+
+        .rps-choices {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .rps-choice {
+            width: 95px;
+            height: 95px;
+            border: 3px solid #e7dcff;
+            border-radius: 22px;
+            background: #f5f0ff;
+            font-size: 42px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .rps-choice:hover {
+            background: #e7dcff;
+            transform: translateY(-7px);
+            border-color: #6c4be8;
+        }
+
+        .rps-results {
+            background: #fff7e9;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .rps-result-icons {
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        #result {
+            font-size: 21px;
+            font-weight: 700;
+            color: #6c4be8;
+        }
+
+        .rps-score {
+            display: flex;
+            justify-content: space-around;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .rps-reset {
+            background: #ff8a35;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 25px;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .rps-reset:hover {
+            background: #e87320;
+        }
+
+        .rps-back {
+            display: inline-block;
+            margin-top: 20px;
+            color: #6c4be8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 380px) {
+            .rps-choice {
+                width: 75px;
+                height: 75px;
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🎮 PlayPop<span>!</span></a>
+    <a href="index.html" class="nav-button">Back Home 🏠</a>
+</header>
+
+<main class="rps-page">
+    <div class="rps-container">
+
+        <h1>✊ Rock Paper Scissors</h1>
+        <p>Choose your move and challenge the computer!</p>
+
+        <div class="rps-choices">
+            <button class="rps-choice" onclick="playGame('rock')"
+                aria-label="Choose rock">✊</button>
+
+            <button class="rps-choice" onclick="playGame('paper')"
+                aria-label="Choose paper">✋</button>
+
+            <button class="rps-choice" onclick="playGame('scissors')"
+                aria-label="Choose scissors">✌️</button>
+        </div>
+
+        <div class="rps-results">
+            <p>Your choice vs Computer</p>
+
+            <div class="rps-result-icons" id="choices">
+                ❔ VS ❔
+            </div>
+
+            <div id="result">Make your first move!</div>
+        </div>
+
+        <div class="rps-score">
+            <span>🏆 You: <span id="playerScore">0</span></span>
+            <span>🤖 Computer: <span id="computerScore">0</span></span>
+        </div>
+
+        <button class="rps-reset" onclick="resetGame()">
+            🔄 Reset Score
+        </button>
+
+        <br>
+
+        <a href="index.html" class="rps-back">
+            ← Back to all games
+        </a>
+
+    </div>
+</main>
+
+<script>
+    let playerScore = 0;
+    let computerScore = 0;
+
+    const moves = {
+        rock: "✊",
+        paper: "✋",
+        scissors: "✌️"
+    };
+
+    function playGame(playerChoice) {
+        const options = ["rock", "paper", "scissors"];
+
+        const computerChoice =
+            options[Math.floor(Math.random() * 3)];
+
+        document.getElementById("choices").textContent =
+            moves[playerChoice] + " VS " + moves[computerChoice];
+
+        let message = "";
+
+        if (playerChoice === computerChoice) {
+            message = "🤝 It's a tie!";
+        }
+
+        else if (
+            (playerChoice === "rock" && computerChoice === "scissors") ||
+            (playerChoice === "paper" && computerChoice === "rock") ||
+            (playerChoice === "scissors" && computerChoice === "paper")
+        ) {
+            playerScore++;
+            message = "🎉 You win this round!";
+        }
+
+        else {
+            computerScore++;
+            message = "🤖 Computer wins this round!";
+        }
+
+        document.getElementById("result").textContent = message;
+
+        document.getElementById("playerScore").textContent =
+            playerScore;
+
+        document.getElementById("computerScore").textContent =
+            computerScore;
+    }
+
+    function resetGame() {
+        playerScore = 0;
+        computerScore = 0;
+
+        document.getElementById("playerScore").textContent = 0;
+        document.getElementById("computerScore").textContent = 0;
+
+        document.getElementById("choices").textContent = "❔ VS ❔";
+        document.getElementById("result").textContent =
+            "Make your first move!";
+    }
+</script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlayPop - Memory Match</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .memory-page {
+            min-height: 85vh;
+            padding: 40px 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #e7dcff, #fff0d7);
+        }
+
+        .memory-container {
+            width: 100%;
+            max-width: 550px;
+            padding: 30px;
+            background: white;
+            border-radius: 28px;
+            text-align: center;
+            box-shadow: 0 12px 35px #30205d18;
+        }
+
+        .memory-container h1 {
+            color: #6c4be8;
+            font-size: 35px;
+        }
+
+        .memory-container p {
+            color: #77718d;
+            margin: 12px 0;
+        }
+
+        .memory-info {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .memory-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 15px;
+            background: #6c4be8;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card.flipped,
+        .memory-card.matched {
+            background: #ffe6bb;
+            color: #29234b;
+        }
+
+        .memory-card.matched {
+            border: 3px solid #69bd7c;
+            cursor: default;
+        }
+
+        .memory-button {
+            margin-top: 22px;
+            border: none;
+            border-radius: 25px;
+            padding: 13px 25px;
+            background: #ff8a35;
+            color: white;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .memory-button:hover {
+            background: #e87320;
+        }
+
+        .memory-back {
+            display: inline-block;
+            margin-top: 18px;
+            color: #6c4be8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 400px) {
+            .memory-container {
+                padding: 18px;
+            }
+
+            .memory-card {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">🎮 PlayPop<span>!</span></a>
+    <a href="index.html" class="nav-button">Back Home 🏠</a>
+</header>
+
+<main class="memory-page">
+    <div class="memory-container">
+
+        <h1>🧠 Memory Match</h1>
+        <p>Find all the matching pairs!</p>
+
+        <div class="memory-info">
+            <span>Moves: <span id="moves">0</span></span>
+            <span>Pairs: <span id="pairs">0</span>/8</span>
+        </div>
+
+        <div class="memory-board" id="board"></div>
+
+        <p id="message">Good luck! Find the matching pictures.</p>
+
+        <button class="memory-button" onclick="startGame()">
+            🔄 Restart Game
+        </button>
+
+        <br>
+
+        <a href="index.html" class="memory-back">
+            ← Back to all games
+        </a>
+
+    </div>
+</main>
+
+<script>
+    const emojis = [
+        "🐶", "🐱", "🦁", "🐸",
+        "🐼", "🦊", "🐵", "🐰"
+    ];
+
+    const board = document.getElementById("board");
+    const movesText = document.getElementById("moves");
+    const pairsText = document.getElementById("pairs");
+    const message = document.getElementById("message");
+
+    let cards = [];
+    let flippedCards = [];
+    let moves = 0;
+    let matchedPairs = 0;
+    let locked = false;
+    let gameNumber = 0;
+
+    function startGame() {
+        gameNumber++;
+
+        cards = [...emojis, ...emojis].sort(
+            () => Math.random() - 0.5
+        );
+
+        flippedCards = [];
+        moves = 0;
+        matchedPairs = 0;
+        locked = false;
+
+        movesText.textContent = moves;
+        pairsText.textContent = matchedPairs;
+        message.textContent = "Good luck! Find the matching pictures.";
+
+        board.innerHTML = "";
+
+        cards.forEach((emoji, index) => {
+            const card = document.createElement("button");
+
+            card.className = "memory-card";
+            card.textContent = "?";
+            card.dataset.emoji = emoji;
+            card.setAttribute("aria-label", "Hidden card " + (index + 1));
+
+            card.addEventListener("click", () => flipCard(card));
+
+            board.appendChild(card);
+        });
+    }
+
+    function flipCard(card) {
+        if (
+            locked ||
+            card.classList.contains("flipped") ||
+            card.classList.contains("matched")
+        ) {
+            return;
+        }
+
+        card.classList.add("flipped");
+        card.textContent = card.dataset.emoji;
+        flippedCards.push(card);
+
+        if (flippedCards.length === 2) {
+            moves++;
+            movesText.textContent = moves;
+            checkMatch();
+        }
+    }
+
+    function checkMatch() {
+        const [first, second] = flippedCards;
+
+        if (first.dataset.emoji === second.dataset.emoji) {
+            first.classList.add("matched");
+            second.classList.add("matched");
+
+            flippedCards = [];
+            matchedPairs++;
+
+            pairsText.textContent = matchedPairs;
+
+            if (matchedPairs === 8) {
+                message.textContent =
+                    "🎉 Amazing! You matched every pair in " +
+                    moves + " moves!";
+            }
+        } else {
+            locked = true;
+            message.textContent = "Not a match! Try again.";
+
+            const currentGame = gameNumber;
+
+            setTimeout(() => {
+                if (currentGame !== gameNumber) return;
+
+                first.classList.remove("flipped");
+                second.classList.remove("flipped");
+
+                first.textContent = "?";
+                second.textContent = "?";
+
+                flippedCards = [];
+                locked = false;
+                message.textContent = "Keep looking! 🧠";
+            }, 900);
+        }
+    }
+
+    startGame();
+</script>
+<script src="script.js"></script>
+</body>
+</html>

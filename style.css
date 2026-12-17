@@ -1,0 +1,534 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif;
+    background: #fff9ed;
+    color: #29234b;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 15px #29234b10;
+}
+
+.logo {
+    font-size: 29px;
+    font-weight: 700;
+    color: #6c4be8;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #ff8a35;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #514b6e;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ff8a35;
+}
+
+.nav-button {
+    background: #6c4be8;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background: #5030c9;
+    transform: translateY(-3px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 520px;
+    padding: 80px 10%;
+    background: linear-gradient(135deg, #e7dcff, #fff0d7);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 530px;
+}
+
+.tag {
+    color: #ff8a35;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 85px);
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: #6c4be8;
+}
+
+.hero-text {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 22px 0;
+    color: #625b7c;
+}
+
+.main-button {
+    display: inline-block;
+    background: #ff8a35;
+    color: white;
+    padding: 16px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+    box-shadow: 0 6px 0 #d96a1e;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 0 #d96a1e;
+}
+
+.small-text {
+    margin-top: 25px;
+    color: #71678d;
+}
+
+.hero-art {
+    width: 320px;
+    height: 320px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffd16e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    animation: bounce 3s infinite ease-in-out;
+}
+
+.game-circle {
+    font-size: 125px;
+    background: white;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 12px 25px #b17c2c30;
+}
+
+.floating-star {
+    position: absolute;
+    font-size: 42px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.star-one {
+    top: 0;
+    left: 20px;
+}
+
+.star-two {
+    right: 0;
+    top: 45px;
+}
+
+.star-three {
+    bottom: 5px;
+    left: 15px;
+}
+
+.star-four {
+    bottom: 35px;
+    right: 0;
+}
+
+/* GAMES SECTION */
+
+.games-section {
+    padding: 85px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.section-heading > p:last-child {
+    color: #77718d;
+    font-size: 17px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.game-card {
+    background: white;
+    padding: 30px 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 7px 20px #30205d10;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) rotate(-1deg);
+    border-color: #d8c9ff;
+    box-shadow: 0 15px 30px #30205d18;
+}
+
+.game-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.game-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.game-card p {
+    color: #77718d;
+    margin-bottom: 22px;
+}
+
+.game-card button {
+    border: none;
+    background: #6c4be8;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.game-card button:hover {
+    background: #ff8a35;
+    transform: scale(1.06);
+}
+
+/* ABOUT */
+
+.about-section {
+    text-align: center;
+    padding: 65px 10%;
+    background: #e9e1ff;
+}
+
+.about-section h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.about-section p {
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+    color: #625b7c;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    background: #29234b;
+    color: white;
+    padding: 25px;
+}
+
+/* ANIMATIONS */
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(15deg);
+    }
+}
+
+/* MOBILE DESIGN */
+
+@media (max-width: 800px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero-art {
+        width: 250px;
+        height: 250px;
+    }
+
+    .game-circle {
+        width: 175px;
+        height: 175px;
+        font-size: 95px;
+    }
+
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        font-size: 14px;
+    }
+
+    .nav-button {
+        display: none;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+}
+
+/* PLAYPOP EXTRA ANIMATIONS */
+
+.game-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes floatAround {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.hero .stars {
+    animation: floatAround 3s ease-in-out infinite;
+}
+
+/* PLAYPOP WELCOME ANIMATION */
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.hero h1 {
+    animation: bounceIn 1s ease-out;
+}
+
+.hero p {
+    animation: bounceIn 1.3s ease-out;
+}
+
+.game-card {
+    animation: bounceIn 0.8s ease-out;
+}
+
+/* COLOURFUL GAME SECTION */
+
+.games {
+    background: linear-gradient(
+        135deg,
+        #fff0fa,
+        #eef2ff,
+        #fff7e8
+    );
+    border-radius: 30px;
+    padding: 40px 20px;
+}
+
+.game-card {
+    background: white;
+    border: 3px solid #f0e5ff;
+    border-radius: 22px;
+}
+
+.game-card:hover {
+    border-color: #ff9b54;
+}
+
+/* PLAYPOP LOADING SCREEN */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #8054d9, #ff8c42);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-align: center;
+    color: white;
+    animation: fadeOut 0.8s ease 2s forwards;
+}
+
+.loader-content {
+    animation: bounceIn 0.8s ease;
+}
+
+.loader-content h2 {
+    font-size: 45px;
+    margin: 10px;
+}
+
+.loader-content {
+    font-size: 25px;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* PLAYPOP FOOTER DESIGN */
+
+.site-footer {
+    background: linear-gradient(135deg, #8054d9, #ff8c42);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+    margin-top: 40px;
+    border-radius: 30px 30px 0 0;
+}
+
+.footer-content h2 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.footer-content > p {
+    font-size: 17px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: transform 0.2s ease;
+}
+
+.footer-links a:hover {
+    transform: translateY(-4px);
+    text-decoration: underline;
+}
+
+.copyright {
+    font-size: 14px;
+    opacity: 0.9;
+    margin-top: 25px;
+}

@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Number | PlayPop</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .number-game {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 30px 20px;
+            text-align: center;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .number-game h1 {
+            color: #8054d9;
+        }
+
+        .number-game input {
+            width: 130px;
+            padding: 12px;
+            font-size: 20px;
+            text-align: center;
+            border: 2px solid #8054d9;
+            border-radius: 10px;
+            margin: 15px;
+        }
+
+        .number-game button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 12px;
+            background: #ff8c42;
+            color: white;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        #message {
+            min-height: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="number-game">
+        <h1>🔢 Guess the Number!</h1>
+
+        <p>I'm thinking of a number between 1 and 100.</p>
+        <p>Can you guess it?</p>
+
+        <input
+            type="number"
+            id="guess"
+            min="1"
+            max="100"
+            placeholder="Your guess"
+        >
+
+        <br>
+
+        <button onclick="checkGuess()">Check Guess</button>
+        <button onclick="newGame()">Play Again</button>
+
+        <h2 id="message">Let's play! 🎉</h2>
+
+        <p>Attempts: <span id="attempts">0</span></p>
+
+        <a href="index.html">⬅ Back to PlayPop</a>
+    </div>
+
+    <script>
+        let secretNumber;
+        let attempts = 0;
+        let gameOver = false;
+
+        function newGame() {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            gameOver = false;
+
+            document.getElementById("guess").value = "";
+            document.getElementById("guess").disabled = false;
+            document.getElementById("attempts").textContent = attempts;
+            document.getElementById("message").textContent =
+                "Let's play! 🎉";
+        }
+
+        function checkGuess() {
+            if (gameOver) return;
+
+            const guess = Number(document.getElementById("guess").value);
+            const message = document.getElementById("message");
+
+            if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+                message.textContent =
+                    "Enter a whole number from 1 to 100!";
+                return;
+            }
+
+            attempts++;
+            document.getElementById("attempts").textContent = attempts;
+
+            if (guess === secretNumber) {
+                message.textContent =
+                    "🎉 Correct! You got it in " + attempts + " attempts!";
+                gameOver = true;
+                document.getElementById("guess").disabled = true;
+            } else if (guess < secretNumber) {
+                message.textContent = "Too low! Try a bigger number. ⬆️";
+            } else {
+                message.textContent = "Too high! Try a smaller number. ⬇️";
+            }
+        }
+
+        newGame();
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

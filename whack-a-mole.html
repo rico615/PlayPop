@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-a-Mole | PlayPop</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .mole-game {
+            text-align: center;
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .mole-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px auto;
+        }
+
+        .hole {
+            background: #9b6b43;
+            border-radius: 50%;
+            height: 110px;
+            font-size: 55px;
+            border: 5px solid #704522;
+            cursor: pointer;
+        }
+
+        .hole:hover {
+            transform: scale(1.05);
+        }
+
+        .game-info {
+            font-size: 22px;
+            margin: 15px;
+        }
+
+        .game-button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 12px;
+            background: #ff8c42;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mole-game">
+        <h1>🔨 Whack-a-Mole!</h1>
+        <p>Tap the mole whenever it appears!</p>
+
+        <div class="game-info">
+            Score: <span id="score">0</span>
+            <br>
+            Time: <span id="time">30</span>s
+        </div>
+
+        <button class="game-button" onclick="startGame()">
+            Start Game
+        </button>
+
+        <div class="mole-grid" id="grid">
+            <button class="hole" onclick="hitMole(0)">🕳️</button>
+            <button class="hole" onclick="hitMole(1)">🕳️</button>
+            <button class="hole" onclick="hitMole(2)">🕳️</button>
+            <button class="hole" onclick="hitMole(3)">🕳️</button>
+            <button class="hole" onclick="hitMole(4)">🕳️</button>
+            <button class="hole" onclick="hitMole(5)">🕳️</button>
+            <button class="hole" onclick="hitMole(6)">🕳️</button>
+            <button class="hole" onclick="hitMole(7)">🕳️</button>
+            <button class="hole" onclick="hitMole(8)">🕳️</button>
+        </div>
+
+        <h2 id="message">Ready to play? 🎉</h2>
+
+        <a href="index.html">⬅ Back to PlayPop</a>
+    </div>
+
+    <script>
+        let score = 0;
+        let time = 30;
+        let activeMole = -1;
+        let gameRunning = false;
+        let moleTimer;
+        let countdown;
+
+        const holes = document.querySelectorAll(".hole");
+
+        function showMole() {
+            holes.forEach(hole => hole.textContent = "🕳️");
+
+            activeMole = Math.floor(Math.random() * 9);
+            holes[activeMole].textContent = "🐹";
+        }
+
+        function hitMole(index) {
+            if (!gameRunning || index !== activeMole) return;
+
+            score++;
+            document.getElementById("score").textContent = score;
+
+            showMole();
+        }
+
+        function startGame() {
+            clearInterval(moleTimer);
+            clearInterval(countdown);
+
+            score = 0;
+            time = 30;
+            gameRunning = true;
+
+            document.getElementById("score").textContent = score;
+            document.getElementById("time").textContent = time;
+            document.getElementById("message").textContent = "Catch those moles! 🐹";
+
+            showMole();
+
+            moleTimer = setInterval(showMole, 900);
+
+            countdown = setInterval(() => {
+                time--;
+                document.getElementById("time").textContent = time;
+
+                if (time <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+
+        function endGame() {
+            gameRunning = false;
+            clearInterval(moleTimer);
+            clearInterval(countdown);
+
+            holes.forEach(hole => hole.textContent = "🕳️");
+
+            activeMole = -1;
+
+            document.getElementById("message").textContent =
+                "🎉 Game over! Your score: " + score;
+        }
+    </script>
+<script src="script.js"></script>
+</body>
+</html>
