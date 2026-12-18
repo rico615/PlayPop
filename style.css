@@ -532,3 +532,24 @@ button:hover {
     opacity: 0.9;
     margin-top: 25px;
 }
+
+/* PLAYPOP OFFICIAL LOGO */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 150px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .logo img {
+        width: 115px;
+    }
+}
