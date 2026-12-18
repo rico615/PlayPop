@@ -553,3 +553,39 @@ button:hover {
         width: 115px;
     }
 }
+
+/* PLAYPOP MOBILE IMPROVEMENTS */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 12px 15px;
+        flex-wrap: wrap;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 45px 20px;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .games-grid,
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .game-card {
+        width: 100%;
+    }
+
+    .site-footer {
+        padding: 35px 15px;
+    }
+}
