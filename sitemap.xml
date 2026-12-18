@@ -1,0 +1,33 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+    <url>
+        <loc>https://rico615.github.io/PlayPop/</loc>
+    </url>
+
+    <url>
+        <loc>https://rico615.github.io/PlayPop/tic-tac-toe.html</loc>
+    </url>
+
+    <url>
+        <loc>https://rico615.github.io/PlayPop/snake.html</loc>
+    </url>
+
+    <url>
+        <loc>https://rico615.github.io/PlayPop/memory-match.html</loc>
+    </url>
+
+    <url>
+        <loc>https://rico615.github.io/PlayPop/rock-paper-scissors.html</loc>
+    </url>
+
+    <url>
+        <loc>https://rico615.github.io/PlayPop/whack-a-mole.html</loc>
+    </url>
+
+    <url>
+        <loc>https://rico615.github.io/PlayPop/guess-the-number.html</loc>
+    </url>
+
+</urlset>
